@@ -61,7 +61,7 @@ class WebonyxGraphQLSyncPromiseAdapter implements PromiseAdapterInterface
             $resolve = $res;
             $reject = $rej;
         });
-        $this->cancellers[spl_object_hash($promise)] = $canceller;
+        $this->cancellers[spl_object_id($promise)] = $canceller;
 
         return $promise;
     }
@@ -137,7 +137,7 @@ class WebonyxGraphQLSyncPromiseAdapter implements PromiseAdapterInterface
             throw $exception;
         }
 
-        $hash = spl_object_hash($promise);
+        $hash = spl_object_id($promise);
         unset($this->cancellers[$hash]);
         return $resolvedValue;
     }
@@ -147,7 +147,7 @@ class WebonyxGraphQLSyncPromiseAdapter implements PromiseAdapterInterface
      */
     public function cancel($promise)
     {
-        $hash = spl_object_hash($promise);
+        $hash = spl_object_id($promise);
         if (!$this->isPromise($promise) || !isset($this->cancellers[$hash])) {
             throw new \InvalidArgumentException(sprintf('The "%s" method must be called with a compatible Promise.', __METHOD__));
         }
